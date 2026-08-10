@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeVault Protection Panel</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1a1d24; /* لون خلفية داكن مشابه للصورة */
+            color: white;
+            text-align: center;
+            padding-top: 100px; /* لإعطاء مساحة علوية */
+            margin: 0;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #b3b3b3;
+            font-size: 18px;
+            margin-bottom: 40px;
+        }
+
+        .protection-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            max-width: 500px;
+            margin: 0 auto; /* لتوسيط الحاوية */
+        }
+
+        /* تنسيق حقل إدخال الرابط */
+        .url-input {
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 8px;
+            border: 1px solid #3e4451;
+            background-color: #232730;
+            color: white;
+            font-size: 16px;
+            box-sizing: border-box; /* لضمان دقة العرض */
+        }
+
+        /* تنسيق حاوية الأزرار لتكون بجوار بعضها */
+        .button-group {
+            display: flex;
+            gap: 15px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* تنسيق الأزرار المشترك */
+        .btn {
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.3s;
+            flex: 1; /* لجعل الأزرار متساوية الطول */
+            max-width: 200px;
+        }
+
+        /* زر إضافة رابط (أزرق) */
+        .add-link-btn {
+            background-color: #0078d4;
+            color: white;
+        }
+
+        .add-link-btn:hover {
+            background-color: #005a9e;
+        }
+
+        /* زر إضافة ملف من الكمبيوتر (أخضر) */
+        .add-file-btn {
+            background-color: #25D366;
+            color: white;
+        }
+
+        .add-file-btn:hover {
+            background-color: #1ebe57;
+        }
+
+        /* إخفاء عنصر إدخال الملفات الحقيقي */
+        #fileInput {
+            display: none;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>Welcome to SafeVault Protection 👋</h1>
+    <p>Add URLs or files from your PC below to secure them:</p>
+
+    <div class="protection-container">
+        <!-- حقل لكتابة الرابط (مثل فيسبوك أو واتساب) -->
+        <input type="text" class="url-input" placeholder="Paste URL here (e.g., facebook.com/...)">
+
+        <div class="button-group">
+            <!-- زر لإضافة الرابط المكتوب -->
+            <button class="btn add-link-btn">Secure URL</button>
+
+            <!-- زر "Add" لفتح ملفات الكمبيوتر -->
+            <button class="btn add-file-btn" onclick="openFileWindow()">Add from PC 💻</button>
+        </div>
+    </div>
+
+    <!-- عنصر مخفي يسمح باختيار الملفات من الجهاز -->
+    <input type="file" id="fileInput" onchange="fileSelected(this)">
+
+    <script>
+        // دالة لفتح نافذة اختيار الملفات عند الضغط على الزر الأخضر
+        function openFileWindow() {
+            document.getElementById('fileInput').click();
+        }
+
+        // دالة اختيارية تظهر اسم الملف بعد اختياره (للتجربة)
+        function fileSelected(input) {
+            if (input.files && input.files[0]) {
+                alert("File selected: " + input.files[0].name);
+                // هنا يمكنك إضافة الكود الخاص برفع الملف وفحصه
+            }
+        }
+    </script>
+
+</body>
+</html>
